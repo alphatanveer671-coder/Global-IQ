@@ -287,13 +287,13 @@ $("#bell").innerHTML=`<svg viewBox="0 0 600 175" width="100%" role="img" aria-la
 $("#rv").innerHTML="";T.qs.forEach((q,i)=>{const d=document.createElement("div"),g=T.an[i],c=g==q.a;d.className="rv "+(c?"ok":"no");
 d.textContent=`${i+1}. ${q.q}\nYour answer: ${g<0?"not answered":q.o[g]}${c?"  ✓":`\nCorrect answer: ${q.o[q.a]}`}\nWhy: ${q.ex}`;$("#rv").appendChild(d)});
 const h=get("iqp_hist",[]);h.unshift({t:Date.now(),iq,pct});set("iqp_hist",h.slice(0,10));drawHist();
-$("#cp").innerHTML="";T.file=null;$("#sst").textContent="";try{const cv=cardCanvas(),im=new Image();im.src=cv.toDataURL("image/png");im.alt="Your IQ Test Pro result card";im.style.cssText="width:100%;max-width:420px;border-radius:12px;border:1px solid var(--bd)";$("#cp").appendChild(im);cv.toBlob(b=>{if(b)T.file=new File([b],"iq-test-pro-result.png",{type:"image/png"})},"image/png")}catch(e){}
-T.res=`I scored an estimated IQ of ${iq} on IQ Test Pro, a free reasoning test.`;show("result")}
+$("#cp").innerHTML="";T.file=null;$("#sst").textContent="";try{const cv=cardCanvas(),im=new Image();im.src=cv.toDataURL("image/png");im.alt="Your IQ Label You result card";im.style.cssText="width:100%;max-width:420px;border-radius:12px;border:1px solid var(--bd)";$("#cp").appendChild(im);cv.toBlob(b=>{if(b)T.file=new File([b],"iq-test-pro-result.png",{type:"image/png"})},"image/png")}catch(e){}
+T.res=`I scored an estimated IQ of ${iq} on IQ Label You, a free reasoning test.`;show("result")}
 function drawHist(){const h=get("iqp_hist",[]);$("#hs").innerHTML=h.length?h.map(x=>`<div class="row"><span>${new Date(x.t).toLocaleDateString()}</span><b>IQ ${x.iq}</b><span style="color:var(--mut)">${x.pct}th percentile</span></div>`).join(""):"<p>No saved results yet.</p>"}
 $("#clr").onclick=()=>{set("iqp_hist",[]);drawHist()};
 function cardCanvas(){const r=T.r,c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d"),S='"Source Serif 4",Georgia,serif',N='Inter,system-ui,sans-serif',GD="#e6b94a";
 x.fillStyle="#0b1530";x.fillRect(0,0,1080,1350);x.strokeStyle=GD;x.lineWidth=6;x.strokeRect(30,30,1020,1290);x.textAlign="center";
-x.fillStyle=GD;x.font=`700 70px ${S}`;x.fillText("IQ Test Pro",540,135);
+x.fillStyle=GD;x.font=`700 70px ${S}`;x.fillText("IQ Label You",540,135);
 x.fillStyle="#a8b3d1";x.font=`28px ${N}`;x.fillText("Reasoning test result",540,180);
 let nm=T.name||"Test taker";if(nm.length>24)nm=nm.slice(0,23)+"…";
 x.fillStyle="#eef1fa";x.font=`700 58px ${S}`;x.fillText(nm,540,290);
@@ -310,12 +310,12 @@ x.fillStyle=GD;x.font=`700 30px ${N}`;x.fillText("You",Math.min(1000,Math.max(80
 x.fillStyle="#a8b3d1";x.font=`22px ${N}`;[70,100,130].forEach(v=>x.fillText(String(v),bx+(v-55)/90*bw,by+30));
 CATS.forEach((n,i)=>{const y=1078+i*41;x.textAlign="left";x.fillStyle="#eef1fa";x.font=`26px ${N}`;x.fillText(n,90,y+8);
 x.fillStyle="#2a3a6e";x.fillRect(330,y-12,570,18);x.fillStyle=GD;x.fillRect(330,y-12,570*r.cat[i]/100,18);x.textAlign="right";x.fillStyle="#a8b3d1";x.fillText(r.cat[i]+"%",990,y+8)});
-x.textAlign="center";x.fillStyle="#a8b3d1";x.font=`22px ${N}`;x.fillText(`IQ Test Pro  |  ${new Date().toLocaleDateString()}  |  Estimate for learning, not a clinical test`,540,1302);return c}
+x.textAlign="center";x.fillStyle="#a8b3d1";x.font=`22px ${N}`;x.fillText(`IQ Label You|  ${new Date().toLocaleDateString()}  |  Estimate for learning, not a clinical test`,540,1302);return c}
 const note=m=>{$("#sst").textContent=m};
 async function shareCard(dl){const f=T&&T.file;if(!f){note("The card is still being prepared. Please tap again in a moment.");return}
-if(!dl&&navigator.share){const d={files:[f],title:"IQ Test Pro",text:T.res};
+if(!dl&&navigator.share){const d={files:[f],title:"IQ Label You",text:T.res};
 if(navigator.canShare&&navigator.canShare(d)){try{await navigator.share(d);note("");return}catch(e){if(e&&e.name=="AbortError")return}}
-try{await navigator.share({title:"IQ Test Pro",text:T.res,url:location.href.split("#")[0]});note("Your browser can only share the text and link here. Tap Save image to keep the card.");return}catch(e){if(e&&e.name=="AbortError")return}}
+try{await navigator.share({title:"IQ Label You",text:T.res,url:location.href.split("#")[0]});note("Your browser can only share the text and link here. Tap Save image to keep the card.");return}catch(e){if(e&&e.name=="AbortError")return}}
 try{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);note("Image saved to your Downloads. If nothing was saved, press and hold the card above and choose Save image.")}catch(e){note("Press and hold the card above and choose Save image.")}}
 $("#sh").onclick=()=>shareCard(false);$("#sv").onclick=()=>shareCard(true);
 /* ---------- brain games ---------- */
